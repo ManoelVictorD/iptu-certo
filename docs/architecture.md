@@ -8,7 +8,7 @@ PWA estático, sem framework e sem dependência de runtime. Build com Vite; publ
 | --- | --- |
 | `dados.js` | Base IPTU 2027 por cidade: confirmado (fonte+data) × a verificar (sem desconto/data). Fonte única da verdade. |
 | `calculo.js` | Matemática pura em centavos: desconto sobre imposto ou total, **desconto efetivo**, parcelas com soma exata, taxa mensal equivalente (bisseção), datas mensais. |
-| `validators.js` | Entrada não confiável: valor pt-BR (com zero para taxas), percentual, parcelas, saneamento. Nunca lança exceção. |
+| `validators.js` | Entrada não confiável: valor pt-BR (com zero para taxas), percentual, parcelas. Nunca lança exceção. (Texto hostil: teto em `golpe.js`/`store.js`; identificador: saneamento em `store.js`.) |
 | `golpe.js` | Analisador local de mensagem suspeita (sinais ponderados) + checklist do recebedor/guia oficial. |
 | `store.js` | Simulações no localStorage, exportação/importação JSON com validação estrita. |
 

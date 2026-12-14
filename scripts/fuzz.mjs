@@ -5,7 +5,7 @@ import { calcularIptu, datasParcelas, dividirParcelas, simular } from '../src/li
 import { buscarCidade, dataCotaUnica, diasAtePrazo } from '../src/lib/dados.js';
 import { analisarMensagem } from '../src/lib/golpe.js';
 import { importarJSON, normalizarSimulacao } from '../src/lib/store.js';
-import { parseParcelas, parsePercentual, parseValor, saneamentoInscricao, textoSeguro } from '../src/lib/validators.js';
+import { parseParcelas, parsePercentual, parseValor } from '../src/lib/validators.js';
 
 const ITERACOES = 2000;
 let seed = 20261214;
@@ -47,8 +47,25 @@ for (let i = 0; i < ITERACOES; i += 1) {
     if (pct !== null && !(pct >= 0 && pct <= 90)) throw new Error('percentual fora da faixa');
     const parc = parseParcelas(a);
     if (parc !== null && !(parc >= 1 && parc <= 24)) throw new Error('parcelas fora da faixa');
-    if (textoSeguro(a).length > 500) throw new Error('textoSeguro estourou o teto');
-    if (saneamentoInscricao(a).length > 40) throw new Error('inscricao estourou o teto');
+    // Superfície real de texto/identificador: o app não coleta inscrição
+    // imobiliária (SECURITY.md/THREAT-MODEL.md) e textoSeguro/
+    // saneamentoInscricao foram removidos como código morto (14/12).
+    // O teto de texto hostil vive em analisarMensagem (corte em 5000,
+    // veredito fixo) e importarJSON (lista limitada); o saneamento de
+    // identificador, em normalizarSimulacao (cidadeId/id ^[\w-]{1,64}$).
+    const analise = analisarMensagem(lixo(6000));
+    if (!(analise.risco >= 0 && analise.risco <= 100)) throw new Error('risco fora da faixa');
+    if (analise.veredito.length > 500) throw new Error('veredito estourou o teto');
+    const importadas = importarJSON(a);
+    if (!Array.isArray(importadas) || importadas.length > 50) {
+      throw new Error('importação estourou o teto');
+    }
+    const norm = normalizarSimulacao({
+      cidadeId: lixo(200), id: lixo(200), impostoCentavos: 100,
+    });
+    if (norm && (!/^[\w-]{1,64}$/.test(norm.cidadeId) || !/^[\w-]{1,64}$/.test(norm.id))) {
+      throw new Error('identificador fora do saneamento');
+    }
   });
   check('cálculo', () => {
     calcularIptu(rand() * 1e8, rand() * 15);

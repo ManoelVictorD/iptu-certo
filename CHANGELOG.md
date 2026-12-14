@@ -3,6 +3,7 @@
 ## Não lançado — auditoria quíntupla 14/12/2026
 
 - Teto de valor e ids únicos nas simulações salvas/importadas; service worker network-first para o documento (deploy novo sem esperar a próxima visita); código morto removido.
+- Fuzzing alinhado à remoção do código morto: `textoSeguro`/`saneamentoInscricao` saíram do harness (o app não coleta inscrição imobiliária) e a propriedade de teto passou à superfície real — `analisarMensagem`, `importarJSON` e o saneamento de identificador de `normalizarSimulacao`.
 
 ## 1.0.0 — 2026-12-14
 
