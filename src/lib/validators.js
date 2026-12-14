@@ -37,13 +37,3 @@ export function parseParcelas(entrada) {
   const n = typeof entrada === 'string' ? Number.parseInt(entrada.trim(), 10) : entrada;
   return Number.isInteger(n) && n >= 1 && n <= 24 ? n : null;
 }
-
-export function saneamentoInscricao(entrada) {
-  if (typeof entrada !== 'string') return '';
-  return entrada.replace(/[^\w.\-/ ]/g, '').trim().slice(0, 40);
-}
-
-export function textoSeguro(entrada, teto = 500) {
-  if (typeof entrada !== 'string') return '';
-  return entrada.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').slice(0, teto);
-}

@@ -52,3 +52,16 @@ describe('exportar/importar JSON', () => {
     expect(s.vistaCentavos).toBe(218000);
   });
 });
+
+describe('auditoria 14/12 — teto e ids únicos', () => {
+  it('imposto acima do teto é rejeitado na normalização', () => {
+    expect(normalizarSimulacao({ ...valida, impostoCentavos: 100_000_001 * 100 })).toBeNull();
+    const n = normalizarSimulacao({ ...valida, taxasCentavos: 100_000_001 * 100 });
+    expect(n.taxasCentavos).toBe(0);
+  });
+  it('ids duplicados na importação são regenerados', () => {
+    const lista = importarJSON(JSON.stringify([valida, valida, valida]));
+    expect(lista).toHaveLength(3);
+    expect(new Set(lista.map((s) => s.id)).size).toBe(3);
+  });
+});

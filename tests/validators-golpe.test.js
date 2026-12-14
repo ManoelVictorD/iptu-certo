@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { analisarMensagem, CHECKLIST_GUIA_OFICIAL } from '../src/lib/golpe.js';
 import {
-  parseParcelas, parsePercentual, parseValor, saneamentoInscricao, textoSeguro,
+  parseParcelas, parsePercentual, parseValor,
 } from '../src/lib/validators.js';
 
 describe('parseValor', () => {
@@ -38,18 +38,6 @@ describe('parsePercentual e parseParcelas', () => {
     expect(parseParcelas('0')).toBeNull();
     expect(parseParcelas('25')).toBeNull();
     expect(parseParcelas('x')).toBeNull();
-  });
-});
-
-describe('saneamento', () => {
-  it('inscricao remove markup e corta', () => {
-    expect(saneamentoInscricao('<b>123</b>')).not.toContain('<');
-    expect(saneamentoInscricao('x'.repeat(100))).toHaveLength(40);
-    expect(saneamentoInscricao(null)).toBe('');
-  });
-  it('textoSeguro remove controles', () => {
-    expect(textoSeguro('a\u0000b')).toBe('ab');
-    expect(textoSeguro(42)).toBe('');
   });
 });
 

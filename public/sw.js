@@ -12,7 +12,7 @@
 // próxima visita (skipWaiting + clients.claim) — o PWA instalado nunca
 // fica preso em build velho.
 
-const CACHE_NAME = 'iptu-certo-v1';
+const CACHE_NAME = 'iptu-certo-v2';
 // Só caminhos ESTÁVEIS entram no precache: o bundle JS/CSS tem hash no
 // nome e muda a cada build — ele é cacheado em runtime (ver o fetch
 // abaixo), nunca listado aqui. Listar um caminho que não existe no dist
@@ -66,8 +66,12 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => cached ?? Promise.reject(new Error('offline')));
-      // Offline-first para o shell; online-first implícito para o resto
-      // (se não há cache, a rede responde e nada é guardado).
+      // index.html e navegação: network-first (deploy novo aparece na
+      // hora; cache é só fallback offline). Assets com hash: cache-first.
+      const url = new URL(request.url);
+      const ehDocumento = request.mode === 'navigate'
+        || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+      if (ehDocumento) return network.catch(() => cached ?? Promise.reject(new Error('offline')));
       return cached ?? network;
     }),
   );

@@ -1,5 +1,9 @@
 # Changelog — IPTU Certo
 
+## Não lançado — auditoria quíntupla 14/12/2026
+
+- Teto de valor e ids únicos nas simulações salvas/importadas; service worker network-first para o documento (deploy novo sem esperar a próxima visita); código morto removido.
+
 ## 1.0.0 — 2026-12-14
 
 Primeira versão pública.

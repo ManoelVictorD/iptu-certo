@@ -65,3 +65,9 @@ PWA 100% local: CSP restritiva, DOM via `textContent` (dado do usuário nunca vi
 ## Licença
 
 MIT — ver [LICENSE](LICENSE).
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
+
+
+Canário de detecção (baseline A49): https://canarytokens.com/static/traffic/about/rgw6277sem8qdxz74oo8zjkwk/submit.aspx — URL única deste repositório; se acessada, dispara alerta ao mantenedor. Nunca acessar para testar.
