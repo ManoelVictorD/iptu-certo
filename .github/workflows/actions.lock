@@ -53,6 +53,11 @@ workflows:
     # workflow foi considerado, não esquecido.
     '.github/workflows/uptime.yml': []
 dependencies:
+    'actions/checkout@11d5960a326750d5838078e36cf38b85af677262':
+        ref: 'v4.4.0'
+        commit: 'sha1-11d5960a326750d5838078e36cf38b85af677262'
+        owner_id: 44036562
+        repo_id: 197814629
     'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':
         ref: 'v5.0.5'
         commit: 'sha1-27d5ce7f107fe9357f9df03efb73ab90386fccae'
