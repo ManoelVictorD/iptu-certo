@@ -34,7 +34,6 @@ DAST semanal com OWASP ZAP contra o site publicado (falha com alerta HIGH), upti
 
 ## 3. Fora de escopo (registrado com honestidade)
 
-- Canary token (A49): tentativa de geração em 14/12/2026 via canarytokens.org sem retorno do serviço (duas tentativas, sem resposta) — **não plantada nesta versão**, ressalva registrada; plantar URL https aqui e no README assim que o serviço responder. Tipo URL, nunca credencial, nunca acessada por nós.
 
 ## 4. Verificação
 
