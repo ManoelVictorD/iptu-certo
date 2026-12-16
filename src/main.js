@@ -137,7 +137,7 @@ function simulador() {
       infoEl.append(
         h('p', {}, h('span', { class: 'selo confirmado' }, 'Confirmado'), ' ', h('strong', {}, c.condicao)),
         h('p', { class: 'ajuda' }, `Prazo da cota única: ${formatarData(c.dataCotaUnica)} (${rotuloPrazo(dias)}). Fonte: ${c.fonte}`),
-        c.notas.map((n) => h('p', { class: 'ajuda' }, `• ${n}`)),
+        ...c.notas.map((n) => h('p', { class: 'ajuda' }, `• ${n}`)),
         h('p', { class: 'ajuda' }, `Recebedor esperado: ${c.recebedorEsperado}`),
         h('p', { class: 'ajuda' }, `Canal oficial: ${c.canalOficial}`),
       );
