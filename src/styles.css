@@ -267,3 +267,9 @@ ul.checklist li::before {
 .espaco-topo-pequeno { margin-top: 14px; }
 .detalhe-salva { color: var(--muted); font-size: 0.88rem; }
 .oculto { display: none !important; }
+
+/* Personalidade onda 2 (16/12/2026): carnê de papel — serifada, perfuração e carimbo; gêmeo do IPVA só no assunto. */
+h1,h2{font-family:Georgia,'Times New Roman',serif}
+section,article{border-radius:6px}
+button{border-radius:6px;text-transform:uppercase;letter-spacing:.04em}
+body{background-image:radial-gradient(#e7d8c3 1px,transparent 1.1px);background-size:18px 18px}
