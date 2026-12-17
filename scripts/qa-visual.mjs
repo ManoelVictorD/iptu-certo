@@ -16,7 +16,7 @@ import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
-const CFG = {"dir":"dist","mocks":[],"settleMs":700,"maxDiffRatio":0.33, // teto cross-env medido no CI: máx 31,201% (fontes serifadas do runner); baseline local 0%; margem ~1,8pp,"base":"/","entry":"index.html"};
+const CFG = {"dir":"dist","mocks":[],"settleMs":700,"maxDiffRatio":0.33 /* teto cross-env medido no CI: máx 31,201% (fontes serifadas do runner); baseline local 0%; margem ~1,8pp */,"base":"/","entry":"index.html"};
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 const requireTools = createRequire(join(raiz, CFG.toolsDir || ".", "package.json"));
 const { chromium } = requireTools("playwright-core");
