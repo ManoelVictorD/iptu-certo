@@ -36,3 +36,19 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 | AUD-01 Design/personalidade | PASSA | Motivo próprio (carnê de papel) na folha de contato 04; vizinhos nomeados em `docs/DESIGN.md` com diferenciação de motivo/composição/cabeçalho; sem hero gradiente genérico nem emoji-iconografia como estrutura. |
 | AUD-03 UX/responsivo | PASSA | Roteiro nos 3 viewports (carga, foco de teclado, rolagem e retorno): desktop: HTTP 200, 25 elementos interativos, foco de teclado em A:Simulador, overflow 0px, erros de console 0; tablet: HTTP 200, 25 elementos interativos, foco de teclado em A:Simulador, overflow 0px, erros de console 0; mobile: HTTP 200, 25 elementos interativos, foco de teclado em A:Simulador, overflow 0px, erros de console 0. Captura pós-correção: desktop: overflow 0px, erros de console 0; tablet: overflow 0px, erros de console 0; mobile: overflow 0px, erros de console 0. |
 | AUD-08 Arsenal aplicado | PASSA | Cadeia referência→decisão→evidência em `docs/DESIGN.md` (baseline A92–A106, WCAG 2.2 AA, material do domínio; dashboard genérico rejeitado com motivo). |
+
+
+## Matriz de cobertura de estudo (A108) — fechamento 17/12/2026
+
+| Contemplado | Inserido agora | Evidência |
+|---|---|---|
+| QA visual 3 viewports, axe, console zero, estados | `scripts/qa-visual.mjs` + baseline `tests/visual-baselines/` no CI | screenshots 1440/768/390 olhados; axe critical/serious = 0 |
+| Identidade própria | vinho/carnê inclinado, papel pontilhado | folha de contato do grupo 4 comparada entre irmãos |
+| Arsenal 17/12 (345→374) | style-dictionary: tokens próprios; ubuwaits/beautiful-web-type: serifada do carnê com prova 3 viewports | decisão registrada; watchlist sem licença não usada |
+| Testes antecipatórios (A109) | metamórfico do simulador + combinatorial de desconto | suíte do repo, verde local e no CI |
+| Código limpo (A107) | lint + type reais no CI, sem monolito >800, sem TODO órfão | job de CI do repo |
+
+Cadeia referência→decisão→evidência: referência (arsenal 17/12 e
+baseline A92–A110) → decisão (acima, por tipo de projeto) →
+evidência (QA visual, axe, console zero, estados exercitados e CI
+verde no HEAD resultante deste fechamento; HEAD base 1044bb0cb544acf2ef7be64b99f9d01b7adf91b1).

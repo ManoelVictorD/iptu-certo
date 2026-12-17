@@ -158,14 +158,14 @@ function simulador() {
     const desconto = parsePercentual(campoDesconto.value);
     const parcelas = parseParcelas(campoParcelas.value);
     if (!c || valor === null || taxas === null || desconto === null || parcelas === null) {
-      resultadoEl.append(h('p', { class: 'erro' }, 'Confira os valores: imposto válido, taxas (pode ser 0), desconto entre 0% e 90% e parcelas entre 1 e 24.'));
+      resultadoEl.append(h('p', { class: 'erro', role: 'alert' }, 'Confira os valores: imposto válido, taxas (pode ser 0), desconto entre 0% e 90% e parcelas entre 1 e 24.'));
       return;
     }
     let impostoCentavos;
     if (estado.modoValor === 'venal') {
       const aliquota = parsePercentual(campoAliquota.value);
       if (aliquota === null || aliquota > 10) {
-        resultadoEl.append(h('p', { class: 'erro' }, 'Informe a alíquota do município (entre 0% e 10%).'));
+        resultadoEl.append(h('p', { class: 'erro', role: 'alert' }, 'Informe a alíquota do município (entre 0% e 10%).'));
         return;
       }
       impostoCentavos = calcularIptu(valor, aliquota);
@@ -180,7 +180,7 @@ function simulador() {
       parcelas,
     });
     if (!sim) {
-      resultadoEl.append(h('p', { class: 'erro' }, 'Não foi possível simular com esses valores.'));
+      resultadoEl.append(h('p', { class: 'erro', role: 'alert' }, 'Não foi possível simular com esses valores.'));
       return;
     }
     const dataUnica = dataCotaUnica(c);
@@ -276,14 +276,14 @@ function calendario() {
   return h('section', { class: 'bloco', id: 'calendario' },
     h('h2', {}, 'Calendário IPTU 2027 — o que já está confirmado'),
     h('p', { class: 'sub' }, `Até ${DATA_CONFERENCIA}, estas cidades tinham desconto/prazo coletados na análise de mercado (sinais até 11/12/2026). Ordenado pelo prazo: Pelotas vence ainda em dezembro de 2026.`),
-    h('div', { class: 'cartao tabela-rolavel' },
+    h('div', { class: 'cartao tabela-rolavel', tabindex: '0', role: 'region', 'aria-label': 'Calendário IPTU 2027 (tabela rolável)' },
       h('table', {},
         h('thead', {}, h('tr', {},
           h('th', {}, 'Cidade'), h('th', {}, 'Desconto à vista'), h('th', {}, 'Prazo cota única'), h('th', {}, 'Condição'))),
         h('tbody', {}, linhas))),
     h('h3', { class: 'titulo-vinho espaco-topo' }, 'Fora da vitrine: a verificar'),
     h('p', { class: 'sub' }, 'Para estas cidades não inventamos desconto nem data: use o simulador como exemplo editável e confirme no site oficial da prefeitura.'),
-    h('div', { class: 'cartao tabela-rolavel' },
+    h('div', { class: 'cartao tabela-rolavel', tabindex: '0', role: 'region', 'aria-label': 'Cidades a verificar (tabela rolável)' },
       h('table', {},
         h('thead', {}, h('tr', {}, h('th', {}, 'Cidade'), h('th', {}, 'Situação na base'))),
         h('tbody', {}, linhasVerificar))),

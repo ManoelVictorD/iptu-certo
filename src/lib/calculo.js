@@ -65,7 +65,12 @@ export function taxaEquivalenteMensal(vistaCentavos, parcelasCentavos) {
   return ((lo + hi) / 2) * 100;
 }
 
-// descontoSobre: 'imposto' (taxas integrais — caso Natal) ou 'total'.
+/**
+ * Simula cota única × parcelado. descontoSobre: 'imposto' (taxas
+ * integrais — caso Natal) ou 'total'.
+ * @param {{impostoCentavos?: number, taxasCentavos?: number,
+ *   descontoPct?: number, descontoSobre?: string, parcelas?: number}} [opcoes]
+ */
 export function simular({ impostoCentavos, taxasCentavos = 0, descontoPct, descontoSobre = 'imposto', parcelas } = {}) {
   if (!Number.isInteger(impostoCentavos) || impostoCentavos <= 0) return null;
   if (!Number.isInteger(taxasCentavos) || taxasCentavos < 0) return null;
