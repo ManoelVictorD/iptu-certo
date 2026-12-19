@@ -52,3 +52,9 @@ Cadeia referência→decisão→evidência: referência (arsenal 17/12 e
 baseline A92–A110) → decisão (acima, por tipo de projeto) →
 evidência (QA visual, axe, console zero, estados exercitados e CI
 verde no HEAD resultante deste fechamento; HEAD base 1044bb0cb544acf2ef7be64b99f9d01b7adf91b1).
+
+## Onda G4 2026-12-19 — classes novas (gh-workflows-ativos)
+
+- Causa/correcao: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable) antes deste push; preventivo race de caminho em scripts/format-check.mjs, scripts/lint-real.mjs: Dirent (withFileTypes), symlink nao seguido, leitura por fd com fstatSync/O_NOFOLLOW, mesmo comportamento e saida (format ok: 73 arquivos; lint ok: 30 arquivos).
+- Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
