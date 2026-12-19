@@ -23,11 +23,11 @@ function digitar(id, valor) {
 describe('estados de interface', () => {
   it('erro: valor inválido mostra alerta e corrigir recupera o resultado', () => {
     digitar('campo-imposto', 'abc');
-    const alerta = document.querySelector('[role="alert"].erro');
+    const alerta = document.querySelector('[role="alert"].talao-erro');
     expect(alerta).not.toBeNull();
     expect(alerta.textContent).toMatch(/Confira os valores/);
     digitar('campo-imposto', '3.000');
-    expect(document.querySelector('[role="alert"].erro')).toBeNull();
+    expect(document.querySelector('[role="alert"].talao-erro')).toBeNull();
     expect(document.body.textContent).toMatch(/Cota única/);
   });
 
@@ -35,7 +35,7 @@ describe('estados de interface', () => {
     const botaoVenal = document.querySelector('[data-modo="venal"]');
     botaoVenal.click();
     digitar('campo-aliquota', '99');
-    const alerta = document.querySelector('[role="alert"].erro');
+    const alerta = document.querySelector('[role="alert"].talao-erro');
     expect(alerta).not.toBeNull();
     expect(alerta.textContent).toMatch(/alíquota do município/);
     document.querySelector('[data-modo="carne"]').click();

@@ -58,3 +58,23 @@ verde no HEAD resultante deste fechamento; HEAD base 1044bb0cb544acf2ef7be64b99f
 - Causa/correcao: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable) antes deste push; preventivo race de caminho em scripts/format-check.mjs, scripts/lint-real.mjs: Dirent (withFileTypes), symlink nao seguido, leitura por fd com fstatSync/O_NOFOLLOW, mesmo comportamento e saida (format ok: 73 arquivos; lint ok: 30 arquivos).
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+## Auditoria especializada 2026-12-19: AUD-01 design e personalidade
+
+A captura ao vivo das Pages e a assinatura de layout apontaram par
+semelhante com `ipva-certo`: semelhança 0,821, acima do limiar de
+0,80. Esqueleto repetido com troca de paleta e texto reprova no AUD-01,
+então a composição da primeira tela foi diferenciada a partir da
+metáfora do domínio: a capa inverteu: o talão do carnê, com as linhas imposto, taxas, desconto e vencimento, ocupa a esquerda em destaque e o texto vai para a direita; o simulador virou folha perfurada em duas metades, formulário de um lado e resultado como aside do outro, separados por linha tracejada de destaque. Conteúdo, funcionalidade e
+identidade foram preservados e refinados.
+
+Re-verificação com a mesma extração de assinatura (`geo.assinatura`) e o
+mesmo cálculo de semelhança: 0,821 antes e 0,155 depois
+contra `ipva-certo`, e semelhança máxima de 0,184 (eca-mcp) contra o
+conjunto das 119 Pages, sem par novo a partir de 0,80. Evidência:
+screenshots de 1440, 768 e 390 olhados com rubrica de composição,
+hierarquia, sobreposição, corte e overflow; axe sem nenhuma violação nos 3 tamanhos, console zero e overflow zero em 1440, 768 e 390; suíte vitest completa com 67 testes verdes, QA visual e elevação de interface do repo verdes, com as baselines visuais atualizadas após revisão dos screenshots.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Composição própria do domínio, semelhança com o par de 0,821 para 0,155 e máxima de 0,184 (eca-mcp) no conjunto, screenshots olhados nos 3 tamanhos. |

@@ -36,3 +36,11 @@ topo. Resultado: desktop: HTTP 200, 25 elementos interativos, foco de teclado em
 | WCAG 2.2 AA (contraste, foco visível, alvo de toque) | Foco de teclado e responsivo de uso verificados no roteiro AUD-03 | Roteiro acima: foco alcançável, overflow zero nos 3 viewports |
 | Material do domínio do produto (documento/objeto real que o usuário reconhece) | Metáfora visual tirada desse material, não de template de dashboard | Motivo visível na primeira tela da folha de contato |
 | Referência genérica de dashboard SaaS (sidebar + KPI cards copiados) | Rejeitada como arquétipo | Composição própria registrada acima; vizinhos nomeados sem cópia de molde |
+
+## Diferenciação AUD-01 em 2026-12-19
+
+Vizinho do par semelhante: `ipva-certo` (semelhança de assinatura de
+layout 0,821 antes e 0,155 depois, limiar 0,80). A
+diferenciação é de composição, não de paleta: a capa inverteu: o talão do carnê, com as linhas imposto, taxas, desconto e vencimento, ocupa a esquerda em destaque e o texto vai para a direita; o simulador virou folha perfurada em duas metades, formulário de um lado e resultado como aside do outro, separados por linha tracejada de destaque.
+Semelhança máxima contra o conjunto das 119 Pages depois da mudança:
+0,184 (eca-mcp).
