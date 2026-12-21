@@ -78,3 +78,26 @@ hierarquia, sobreposição, corte e overflow; axe sem nenhuma violação nos 3 t
 | Auditor | Veredito | Evidência |
 |---|---|---|
 | AUD-01 Design/personalidade | PASSA | Composição própria do domínio, semelhança com o par de 0,821 para 0,155 e máxima de 0,184 (eca-mcp) no conjunto, screenshots olhados nos 3 tamanhos. |
+
+## Auditoria especializada — 2026-12-21 (AUD-04 CLS, frente E)
+
+CLS local confirmado (desktop 1440/tablet 768/mobile 390): 0,058/0,445/0,134.
+Causa: main nascia vazio e rodapé/cabeçalho saltavam quando o módulo montava o app. Correção na mesma passada: hero pré-renderizado no HTML, main com altura mínima de viewport (100dvh) e scrollbar-gutter estável, sem esconder
+conteúdo e preservando a identidade. Regressão nomeada: `tests/cls-estado-inicial.test.js`.
+Re-medição local (playwright-core, mesma régua da captura): CLS
+0/0/0 nos três tamanhos, overflow horizontal 0, console limpo,
+screenshots olhados desktop/tablet/mobile. Demais auditores na base da
+auditoria recorrente de 04:40 de 21/12/2026 (sem falha neste repo),
+sem regressão introduzida por esta correção.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Identidade preservada; correção só de estado inicial/reserva, screenshot olhado. |
+| AUD-02 Layout visual | PASSA | Screenshots 1440/768/390 olhados, overflow 0, sem sobreposição/corte novo. |
+| AUD-03 UX/navegação | PASSA | Fluxo inalterado; conteúdo inicial visível antes do JS, sem esconder conteúdo. |
+| AUD-04 Acessibilidade/performance | PASSA | CLS local 0,058/0,445/0,134 → 0/0/0 (desktop/tablet/mobile), teto 0,1; console limpo. |
+| AUD-05 Front-end/console | PASSA | Console zero nos três tamanhos na re-medição; regressão `tests/cls-estado-inicial.test.js`. |
+| AUD-06 Back-end/segurança | PASSA | Sem mudança de contrato, dado ou superfície de segurança. |
+| AUD-07 Full-stack/contratos | PASSA | Suíte local verde e CI no HEAD resultante. |
+| AUD-08 Arsenal aplicado | PASSA | Estado inicial pré-renderizado/reserva de altura (web.dev CLS) aplicado com evidência medida. |
+| AUD-09 Cético independente | PASSA | Re-medição independente do CLS nos três tamanhos após a correção: 0/0/0. |

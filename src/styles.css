@@ -17,7 +17,7 @@
   --sombra: 0 2px 14px rgba(91, 31, 46, 0.12);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -73,7 +73,9 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.6px;
 }
-main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+/* CLS 21/12/2026 (AUD-04): hero pré-renderizado no HTML e main com altura
+   mínima de viewport — o rodapé não salta quando o módulo monta o app. */
+main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; min-height: 100dvh; }
 .capa-talao {
   background: linear-gradient(135deg, var(--vinho) 0%, var(--vinho-2) 100%);
   color: #fff;
