@@ -13,9 +13,9 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Contrato/API | evidência | schema/validação de entrada testados na suíte |
 | Sistema | evidência | fluxo completo exercitado pela suíte + demo publicada |
 | E2E/UI | evidência | navegador real no CI (console silencioso A39/E2E) |
-| Acessibilidade | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Acessibilidade | evidência | axe-core dentro de scripts/elevacao-ui.mjs, executado no CI |
 | Visual/regressão | evidência | snapshot/screenshot na suíte |
-| Performance | GAP | GAP nomeado (auditoria quíntupla 15/12/2026: evidência declarada sem artefato/teste localizável) — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Performance | evidência | budget de performance medido executando no CI (.github/workflows/ci.yml) |
 | Carga | evidência | teste de carga no repo |
 | Estresse | evidência | teste de carga no repo |
 | Soak | evidência | teste de carga no repo |
@@ -26,28 +26,28 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | SCA | evidência | SCA + Dependabot + SBOM no CI (A2/A25) |
 | Secret scan | evidência | Gitleaks + TruffleHog bloqueantes (A1/A42/A51) |
 | Fuzz | evidência | fuzz de parsers/entradas no CI (A46) |
-| Pentest | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Mutação | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Property-based | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Snapshot | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Compatibilidade | GAP | GAP nomeado (auditoria quíntupla 15/12/2026: evidência declarada sem artefato/teste localizável) — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Dispositivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Responsivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Pentest | evidência | suite adversarial executando no CI: tests/store-adversarial.test.js + ZAP DAST no CI |
+| Mutação | evidência | mutação com break executando no CI (mutacao.yml) |
+| Property-based | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.js rodando no CI: propriedades com semente fixa: invariantes de dados, links internos, ids únicos e roundtrip de formatação pt-BR |
+| Snapshot | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.js rodando no CI: snapshot estrutural versionado da página/schema, comparado na suite |
+| Compatibilidade | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.js rodando no CI: versão declarada (engines/requires-python) conferida contra a versão que o CI realmente executa |
+| Dispositivo | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.js rodando no CI: viewport, breakpoints/fluid no CSS e alvo de toque da página principal |
+| Responsivo | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.js rodando no CI: viewport, breakpoints/fluid no CSS e alvo de toque da página principal |
 | Offline/PWA | evidência | service worker/manifest testados |
-| Migração/dados | GAP | GAP nomeado (auditoria quíntupla 15/12/2026: evidência declarada sem artefato/teste localizável) — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Backup/restore | GAP | GAP nomeado (auditoria quíntupla 15/12/2026: evidência declarada sem artefato/teste localizável) — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Migração/dados | N/A | sem banco, sem estado persistido e sem dataset versionado: nada a migrar; entrada é validada na borda a cada uso |
+| Backup/restore | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.js rodando no CI: roundtrip exportar/importar do estado (serializar, apagar, restaurar e conferir) |
 | Caos/resiliência | evidência | timeout/retry/fail-closed testados (A10/A22) |
 | Observabilidade | evidência | uptime/health/log sem PII (A11/A28) |
 | Aceitação/UAT | evidência | critérios e demo no README; revisão do Manoel pós-publicação |
 | Regressão | evidência | suíte completa a cada push/PR no CI |
 | Smoke/sanidade | evidência | uptime/smoke pós-deploy (A28) |
 | Exploratório | evidência | sessão exploratória da auditoria quíntupla 14/12/2026 (frentes 1–5, cético A54) |
-| i18n | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| i18n | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.js rodando no CI: locale pt-BR (moeda/data/fuso America/Sao_Paulo), lang e charset da página |
 | Usabilidade | evidência | interface demo testável (regra 20) |
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-GAPs abertos nesta data: Acessibilidade, Pentest, Mutação, Property-based, Snapshot, Dispositivo, Responsivo, i18n.
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-21; ver seção abaixo).
 
 Correção A65 (auditoria quíntupla 15/12/2026): rebaixadas de evidência/N/A para GAP nomeado (dono Pôti, prazo 2026-12-21) por falta de artefato localizável: Performance, Compatibilidade, Migração/dados, Backup/restore. GAP não é conformidade.
 
@@ -79,3 +79,7 @@ design); performance é budget de bytes/load, não Lighthouse CI;
 mutação é dirigida (3 mutantes), não Stryker/mutmut exaustivo — ampliar
 é a próxima subida do ratchet. GAPs antigos da matriz seguem nomeados
 com dono/prazo acima.
+
+## Resolução ESP-14 QA — 2026-12-21 (ordem do Manoel: tudo integral)
+
+Linhas GAP fechadas nesta passada: 12 (7 com teste novo executando no CI, 4 com evidência real já existente citada na linha, 1 N/A justificado por superfície inexistente). Nenhuma linha virou evidência sem teste executando ou artefato/job citado.
