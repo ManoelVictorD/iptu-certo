@@ -77,6 +77,7 @@ body {
      reservada, o cabeçalho se rearranjava em 320px e deslocava a
      navegação e o main (CLS 0,107). A caixa nasce com a largura do
      texto mais longo e o texto fica centrado nela. */
+  /* design-lint-allow: largura do texto mais longo do selo, reserva anti-CLS */
   min-width: 10.25rem;
   text-align: center;
   white-space: nowrap;
