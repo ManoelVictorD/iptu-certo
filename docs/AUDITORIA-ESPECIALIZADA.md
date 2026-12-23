@@ -101,3 +101,44 @@ sem regressão introduzida por esta correção.
 | AUD-07 Full-stack/contratos | PASSA | Suíte local verde e CI no HEAD resultante. |
 | AUD-08 Arsenal aplicado | PASSA | Estado inicial pré-renderizado/reserva de altura (web.dev CLS) aplicado com evidência medida. |
 | AUD-09 Cético independente | PASSA | Re-medição independente do CLS nos três tamanhos após a correção: 0/0/0. |
+
+## Auditoria especializada de 2026-12-23 (AUD-04, CLS do selo de rede)
+
+Erro medido localmente servindo o snapshot, sem interceptação: CLS de
+0,107 em 320 px, acima do orçamento de 0,1, com o main, o selo de rede
+e links da navegação deslocando. Nas demais larguras o CLS era de no
+máximo 0,004, sempre com o selo entre as fontes do deslocamento.
+
+Causa provada: o selo de rede nasce no HTML com o texto Offline
+pronto e o script troca o texto depois da primeira pintura, para
+Online quando o service worker não registra ou para Você está
+offline sem rede. Sem largura reservada, a caixa do selo encolhia ou
+crescia com o texto e, em 320 px, o cabeçalho se rearranjava em
+linhas diferentes, deslocando a navegação e o main. O hero
+pré-renderizado e a altura mínima do main, da correção de 21/12/2026,
+não eram a causa e foram mantidos.
+
+Correção na causa: a caixa do selo reserva a largura do texto mais
+longo, com largura mínima de 10,25 rem, texto centrado e sem quebra
+de linha. A troca de texto passa a acontecer dentro da mesma caixa,
+sem mover cabeçalho, navegação ou conteúdo. Identidade visual e
+funcionalidade preservadas, e o conteúdo inicial segue presente sem
+JavaScript. Regressão nomeada pelo erro em
+`tests/cls-estado-inicial.test.js`, no caso do selo de rede.
+
+Re-verificação local servindo a pasta da interface, nas dez larguras
+da matriz (320, 390, 430, 768, 1024, 1280, 1440 e 1920 px, celular em
+paisagem 844x390 e tablet em paisagem 1024x768): CLS de 0,000 em
+todas, antes 0,107 em 320 px e até 0,004 nas demais. Overflow
+horizontal zero em todas e axe sem violações critical ou serious em
+390, 768 e 1440 px. Console sem erro real: servindo a raiz do
+repositório sem build, o único registro é o 404 de sw.js, que no
+build publicado sai de public para a raiz do dist; servindo com essa
+mesma estrutura, o console fica limpo nas dez larguras.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-04 Acessibilidade e performance visual | PASSA | CLS local de 0,107 para 0,000 em 320 px e 0,000 nas dez larguras; axe sem critical ou serious em 390, 768 e 1440 px. |
+| AUD-02 Layout visual | PASSA | Overflow horizontal zero nas dez larguras; cabeçalho estável na troca de texto do selo. |
+| AUD-05 Front-end e console | PASSA | Console sem erro real na estrutura publicada; regressão em `tests/cls-estado-inicial.test.js`. |
+| AUD-09 Cético independente | PASSA | Remedição após a correção nas dez larguras, incluindo 320 px, com CLS de 0,000. |

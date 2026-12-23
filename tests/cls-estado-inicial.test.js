@@ -21,4 +21,19 @@ describe('CLS: estado inicial pré-renderizado', () => {
     expect(css).toContain('min-height: 100dvh');
     expect(css).toContain('scrollbar-gutter: stable');
   });
+
+  // AUD-04 23/12/2026: CLS 0,107 em 320px. O selo de rede trocava de
+  // texto depois da pintura (Offline pronto para Online quando o
+  // service worker não registra, ou para Você está offline) e, sem
+  // largura reservada, o cabeçalho se rearranjava e deslocava a
+  // navegação e o main. A caixa do selo reserva a largura do texto
+  // mais longo, com o texto centrado.
+  it('selo de rede reserva a largura do texto mais longo', () => {
+    const bloco = css.match(/\.selo-talao-offline \{[^}]*\}/)?.[0] ?? '';
+    expect(bloco).toContain('min-width: 10.25rem');
+    expect(bloco).toContain('text-align: center');
+    expect(bloco).toContain('white-space: nowrap');
+    expect(html).toContain('id="selo-rede"');
+    expect(html).toContain('Offline pronto');
+  });
 });

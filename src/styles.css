@@ -72,6 +72,15 @@ body {
   border-radius: 999px;
   text-transform: uppercase;
   letter-spacing: 0.6px;
+  /* CLS AUD-04 23/12/2026: o texto do selo muda depois da pintura
+     (Offline pronto, Online ou Você está offline) e, sem largura
+     reservada, o cabeçalho se rearranjava em 320px e deslocava a
+     navegação e o main (CLS 0,107). A caixa nasce com a largura do
+     texto mais longo e o texto fica centrado nela. */
+  min-width: 10.25rem;
+  text-align: center;
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 /* CLS 21/12/2026 (AUD-04): hero pré-renderizado no HTML e main com altura
    mínima de viewport — o rodapé não salta quando o módulo monta o app. */
