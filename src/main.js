@@ -79,10 +79,10 @@ function hero() {
 function opcoesCidades() {
   const confirmadas = h('optgroup', { label: 'Desconto/prazo confirmado (base 12/12/2026)' },
     CIDADES_CONFIRMADAS.map((c) => h('option', { value: c.id },
-      `${c.nome} (${c.uf}) — ${c.descontoVista}% até ${formatarData(c.dataCotaUnica)}`)));
+      `${c.nome} (${c.uf}), ${c.descontoVista}% até ${formatarData(c.dataCotaUnica)}`)));
   const verificar = h('optgroup', { label: 'A verificar (exemplo editável)' },
     CIDADES_A_VERIFICAR.map((c) => h('option', { value: c.id },
-      c.uf ? `${c.nome} (${c.uf}) — a verificar` : `${c.nome} — a verificar`)));
+      c.uf ? `${c.nome} (${c.uf}), a verificar` : `${c.nome}, a verificar`)));
   return [confirmadas, verificar];
 }
 
@@ -112,7 +112,7 @@ function simulador() {
   refs.campoAliquotaWrap = h('div', { class: 'talao-campo oculto' },
     h('label', { for: 'campo-aliquota' }, 'Alíquota do município (%)'),
     campoAliquota,
-    h('div', { class: 'talao-nota' }, 'A alíquota varia por cidade, tipo e uso do imóvel — informe a do seu carnê/lei municipal. Não pré-preenchemos alíquota sem fonte.'));
+    h('div', { class: 'talao-nota' }, 'A alíquota varia por cidade, tipo e uso do imóvel, informe a do seu carnê/lei municipal. Não pré-preenchemos alíquota sem fonte.'));
   const campoDesconto = h('input', { id: 'campo-desconto', type: 'text', inputmode: 'decimal', autocomplete: 'off' });
   const selSobre = h('select', { id: 'campo-sobre' },
     h('option', { value: 'imposto' }, 'Só sobre o imposto (taxas integrais)'),
@@ -146,8 +146,8 @@ function simulador() {
     } else {
       infoEl.append(
         h('p', {}, h('span', { class: 'selo-talao verificar' }, 'Exemplo / a verificar')),
-        h('p', { class: 'talao-nota' }, `${c.nome} não consta da base conferida em ${DATA_CONFERENCIA} — não afirmamos desconto nem prazo para esta cidade. Os campos abaixo são um exemplo editável: ajuste com os números do carnê oficial. Não trate como regra real.`),
-        h('p', { class: 'talao-nota' }, 'Canal oficial: site da prefeitura (domínio .gov.br do município) — digite o endereço. Recebedor esperado: prefeitura / secretaria de finanças, nunca pessoa física ou empresa.'),
+        h('p', { class: 'talao-nota' }, `${c.nome} não consta da base conferida em ${DATA_CONFERENCIA}, não afirmamos desconto nem prazo para esta cidade. Os campos abaixo são um exemplo editável: ajuste com os números do carnê oficial. Não trate como regra real.`),
+        h('p', { class: 'talao-nota' }, 'Canal oficial: site da prefeitura (domínio .gov.br do município), digite o endereço. Recebedor esperado: prefeitura / secretaria de finanças, nunca pessoa física ou empresa.'),
       );
     }
   }
@@ -188,14 +188,14 @@ function simulador() {
     const dataUnica = dataCotaUnica(c);
     const dias = diasAtePrazo(c, hojeIso());
     const datas = dataUnica ? datasParcelas(dataUnica, sim.parcelas) : [];
-    const rotuloExemplo = c.confirmado ? '' : ' (exemplo — cidade a verificar)';
+    const rotuloExemplo = c.confirmado ? '' : ' (exemplo, cidade a verificar)';
 
     resultadoEl.append(
       h('div', { class: 'parcela-opcao realce-talao' },
         h('h3', {}, `Cota única com ${formatarPct(sim.descontoPct, sim.descontoPct % 1 === 0 ? 0 : 2)} ${sim.descontoSobre === 'total' ? 'sobre o total' : 'sobre o imposto'}${rotuloExemplo}`),
         h('div', { class: 'parcela-valor' }, formatarBRL(sim.vistaCentavos)),
         h('div', { class: 'parcela-detalhe' },
-          `Total do carnê ${formatarBRL(sim.totalCentavos)} (imposto ${formatarBRL(sim.impostoCentavos)} + taxas ${formatarBRL(sim.taxasCentavos)}) — você economiza ${formatarBRL(sim.economiaCentavos)}.`,
+          `Total do carnê ${formatarBRL(sim.totalCentavos)} (imposto ${formatarBRL(sim.impostoCentavos)} + taxas ${formatarBRL(sim.taxasCentavos)}), você economiza ${formatarBRL(sim.economiaCentavos)}.`,
           ` Desconto efetivo sobre o total: ${formatarPct(sim.descontoEfetivoPct)}.`,
           dataUnica
             ? ` Vencimento em ${c.nome}: ${formatarData(dataUnica)} (${rotuloPrazo(dias)}).`
@@ -208,7 +208,7 @@ function simulador() {
           sim.parcelasCentavos[sim.parcelas - 1] !== sim.parcelasCentavos[0]
             ? `Última parcela de ${formatarBRL(sim.parcelasCentavos[sim.parcelas - 1])} (ajuste de centavos). Total: ${formatarBRL(sim.totalCentavos)}.`
             : `Total: ${formatarBRL(sim.totalCentavos)}.`,
-          ' O número de parcelas é o que você informou — a fonte não traz a regra de parcelamento da cidade; confira no carnê.',
+          ' O número de parcelas é o que você informou, a fonte não traz a regra de parcelamento da cidade; confira no carnê.',
           datas.length > 1
             ? ` Vencimentos estimados a partir da cota única: ${datas.map(formatarData).join(' • ')} (feriado municipal pode deslocar).`
             : ''),
@@ -242,14 +242,14 @@ function simulador() {
     infoEl,
     alternarEl,
     h('div', { class: 'talao-campo' }, refs.campoImpostoLabel, campoImposto,
-      h('div', { class: 'talao-nota' }, 'Separe imposto e taxas como estão no carnê — é essa separação que revela o desconto efetivo.')),
+      h('div', { class: 'talao-nota' }, 'Separe imposto e taxas como estão no carnê, é essa separação que revela o desconto efetivo.')),
     refs.campoAliquotaWrap,
     h('div', { class: 'talao-campo' }, h('label', { for: 'campo-taxas' }, 'Taxas do carnê (lixo, iluminação etc.) (R$)'), campoTaxas),
     h('div', { class: 'talao-campo' }, h('label', { for: 'campo-desconto' }, 'Desconto à vista (%)'), campoDesconto,
       h('div', { class: 'talao-nota' }, 'Pré-preenchido pela base confirmada quando a cidade consta dela; editável para testar cenários.')),
     h('div', { class: 'talao-campo' }, h('label', { for: 'campo-sobre' }, 'O desconto incide sobre'), selSobre),
     h('div', { class: 'talao-campo' }, h('label', { for: 'campo-parcelas' }, 'Parcelas (confira no carnê)'), campoParcelas,
-      h('div', { class: 'talao-nota' }, 'A base conferida não traz o número de parcelas de nenhuma cidade — informe o do seu carnê.')),
+      h('div', { class: 'talao-nota' }, 'A base conferida não traz o número de parcelas de nenhuma cidade, informe o do seu carnê.')),
   );
 
   preencherDaCidade();
@@ -257,7 +257,7 @@ function simulador() {
 
   return h('section', { class: 'talao-secao', id: 'simulador' },
     h('h2', {}, 'Simulador IPTU 2027'),
-    h('p', { class: 'talao-intro' }, `Base conferida em ${DATA_CONFERENCIA}: ${CIDADES_CONFIRMADAS.length} cidades com desconto/prazo confirmados. Cidade fora da base entra como exemplo editável, fora da vitrine — aqui, projeção nunca vira regra real.`),
+    h('p', { class: 'talao-intro' }, `Base conferida em ${DATA_CONFERENCIA}: ${CIDADES_CONFIRMADAS.length} cidades com desconto/prazo confirmados. Cidade fora da base entra como exemplo editável, fora da vitrine, aqui, projeção nunca vira regra real.`),
     h('div', { class: 'talao-grade' }, formulario, resultadoEl),
   );
 }
@@ -273,10 +273,10 @@ function calendario() {
     ));
   const linhasVerificar = CIDADES_A_VERIFICAR.map((c) => h('tr', {},
     h('td', {}, h('strong', {}, c.nome), c.uf ? ` (${c.uf})` : ''),
-    h('td', {}, 'a verificar — não consta da base de 12/12/2026'),
+    h('td', {}, 'a verificar, não consta da base de 12/12/2026'),
   ));
   return h('section', { class: 'talao-secao', id: 'calendario' },
-    h('h2', {}, 'Calendário IPTU 2027 — o que já está confirmado'),
+    h('h2', {}, 'Calendário IPTU 2027, o que já está confirmado'),
     h('p', { class: 'talao-intro' }, `Até ${DATA_CONFERENCIA}, estas cidades tinham desconto/prazo coletados na análise de mercado (sinais até 11/12/2026). Ordenado pelo prazo: Pelotas vence ainda em dezembro de 2026.`),
     h('div', { class: 'folha-talao rolagem-talao', tabindex: '0', role: 'region', 'aria-label': 'Calendário IPTU 2027 (tabela rolável)' },
       h('table', {},
@@ -301,7 +301,7 @@ function boletoFalso() {
   const exemplo = 'URGENTE: segue o boleto do seu IPTU 2027 com 40% de desconto! Pague hoje pelo link bit.ly/iptu2027 e garanta seu QR Code Pix. Última chance!';
   return h('section', { class: 'talao-secao', id: 'boleto-falso' },
     h('h2', {}, 'Boleto falso: confira o recebedor antes de pagar'),
-    h('p', { class: 'talao-intro' }, 'Prefeituras alertaram para boleto falso de IPTU por WhatsApp — inclusive aparecendo no DDA do banco. A regra é simples: ', h('strong', {}, 'nunca pague boleto de mensagem'), '. A guia nasce dentro do site oficial da prefeitura, e o recebedor tem que ser a prefeitura / secretaria de finanças.'),
+    h('p', { class: 'talao-intro' }, 'Prefeituras alertaram para boleto falso de IPTU por WhatsApp, inclusive aparecendo no DDA do banco. A regra é simples: ', h('strong', {}, 'nunca pague boleto de mensagem'), '. A guia nasce dentro do site oficial da prefeitura, e o recebedor tem que ser a prefeitura / secretaria de finanças.'),
     h('div', { class: 'talao-grade' },
       h('div', { class: 'folha-talao' },
         h('h3', { class: 'titulo-talao sem-topo' }, 'Analisar uma mensagem suspeita'),
@@ -314,7 +314,7 @@ function boletoFalso() {
               const r = analisarMensagem(area.value);
               saida.replaceChildren(
                 h('div', { class: (r.nivel === 'nao-pague' ? 'alerta-golpe' : 'talao-veredito') + ' espaco-topo-pequeno' },
-                  h('h3', {}, r.nivel === 'nao-pague' ? 'Não pague' : r.nivel === 'suspeito' ? 'Suspeito — não clique' : 'Sem sinal clássico'),
+                  h('h3', {}, r.nivel === 'nao-pague' ? 'Não pague' : r.nivel === 'suspeito' ? 'Suspeito, não clique' : 'Sem sinal clássico'),
                   h('p', {}, r.veredito),
                   r.sinais.length
                     ? h('ul', {}, r.sinais.map((s) => h('li', {}, h('strong', {}, `${s.rotulo}: `), s.detalhe)))
@@ -343,7 +343,7 @@ function renderSalvas() {
   if (!salvasEl) return;
   salvasEl.replaceChildren();
   if (salvas.length === 0) {
-    salvasEl.append(h('p', { class: 'talao-intro' }, 'Nenhuma simulação salva ainda. Faça uma simulação e toque em "Salvar simulação" — fica só neste aparelho.'));
+    salvasEl.append(h('p', { class: 'talao-intro' }, 'Nenhuma simulação salva ainda. Faça uma simulação e toque em "Salvar simulação", fica só neste aparelho.'));
     return;
   }
   for (const s of salvas) {
@@ -355,7 +355,7 @@ function renderSalvas() {
         h('strong', {}, nome),
         h('div', { class: 'talao-nota detalhe-salva' },
           sim
-            ? `Cota única ${formatarBRL(sim.vistaCentavos)} (efetivo ${formatarPct(sim.descontoEfetivoPct)}) ou ${s.parcelas}x de ${formatarBRL(sim.parcelasCentavos[0])} — total ${formatarBRL(sim.totalCentavos)}`
+            ? `Cota única ${formatarBRL(sim.vistaCentavos)} (efetivo ${formatarPct(sim.descontoEfetivoPct)}) ou ${s.parcelas}x de ${formatarBRL(sim.parcelasCentavos[0])}, total ${formatarBRL(sim.totalCentavos)}`
             : `Imposto ${formatarBRL(s.impostoCentavos)}`),
       ),
       h('button', {
@@ -410,7 +410,7 @@ function fontes() {
       h('p', {}, h('strong', {}, `Base conferida em ${DATA_CONFERENCIA}. `),
         'Descontos e prazos marcados como confirmados vêm da análise de mercado de 12/12/2026 (sinais publicados até 11/12/2026): Campo Grande 20% até 11/01/2027 sem débito em dívida ativa; Florianópolis 20% até 05/01/2027; Natal 16% até 08/01/2027 só sobre o imposto, com taxa de lixo integral; Pelotas 10% até 21/12/2026. Na mesma análise: prefeituras alertam para boleto falso de IPTU por WhatsApp, inclusive aparecendo no DDA.'),
       h('p', {}, h('strong', {}, 'Limites: '),
-        'isto é uma simulação informativa, sem vínculo com nenhuma prefeitura. A base não traz número de parcelas, alíquota nem composição de taxas de nenhuma cidade — esses campos são seus, editáveis, e só o carnê oficial confirma. Cidade marcada "a verificar" não consta da base; os números dela aqui são exemplo editável, nunca regra real. Datas de parcelas são estimadas pelo mesmo dia do mês a partir da cota única; feriado municipal pode deslocar.'),
+        'isto é uma simulação informativa, sem vínculo com nenhuma prefeitura. A base não traz número de parcelas, alíquota nem composição de taxas de nenhuma cidade, esses campos são seus, editáveis, e só o carnê oficial confirma. Cidade marcada "a verificar" não consta da base; os números dela aqui são exemplo editável, nunca regra real. Datas de parcelas são estimadas pelo mesmo dia do mês a partir da cota única; feriado municipal pode deslocar.'),
       h('p', {}, 'Nenhum dado sai do aparelho: sem cadastro, sem servidor, sem rastreamento. Funciona offline depois da primeira visita e pode ser instalado como aplicativo (PWA).'),
     ),
   );

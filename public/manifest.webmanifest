@@ -1,7 +1,7 @@
 {
   "name": "IPTU Certo",
   "short_name": "IPTU Certo",
-  "description": "Simulador IPTU 2027 por cidade: desconto efetivo com taxas, cota única vs parcelas, vencimento e alerta contra boleto falso — tudo local.",
+  "description": "Simulador IPTU 2027 por cidade: desconto efetivo com taxas, cota única vs parcelas, vencimento e alerta contra boleto falso, tudo local.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

@@ -12,17 +12,17 @@ describe('formatacao', () => {
   });
   it('formata negativo e invalido', () => {
     expect(formatarBRL(-100)).toBe('-R$ 1,00');
-    expect(formatarBRL(NaN)).toBe('—');
+    expect(formatarBRL(NaN)).toBe('-');
   });
   it('formata data ISO e rejeita lixo', () => {
     expect(formatarData('2027-01-11')).toBe('11/01/2027');
-    expect(formatarData('11/01/2027')).toBe('—');
-    expect(formatarData(null)).toBe('—');
+    expect(formatarData('11/01/2027')).toBe('-');
+    expect(formatarData(null)).toBe('-');
   });
   it('formata percentual pt-BR', () => {
     expect(formatarPct(18.1818)).toBe('18,18%');
     expect(formatarPct(20, 0)).toBe('20%');
-    expect(formatarPct(NaN)).toBe('—');
+    expect(formatarPct(NaN)).toBe('-');
   });
   it('paraCentavos arredonda e rejeita negativo', () => {
     expect(paraCentavos(10.005)).toBe(1001);

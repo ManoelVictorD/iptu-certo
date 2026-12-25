@@ -60,18 +60,18 @@ export function analisarMensagem(texto) {
     veredito = 'Suspeito. Não clique em nada desta mensagem: abra o site oficial da prefeitura digitando o endereço e confira o débito pela inscrição do imóvel.';
   } else {
     nivel = 'sem-sinal';
-    veredito = 'Nenhum sinal clássico encontrado neste texto — mas isso não prova que é oficial. Guia e Pix do IPTU só nascem no site da prefeitura; confira o recebedor no app do banco antes de confirmar.';
+    veredito = 'Nenhum sinal clássico encontrado neste texto, mas isso não prova que é oficial. Guia e Pix do IPTU só nascem no site da prefeitura; confira o recebedor no app do banco antes de confirmar.';
   }
   return { risco, nivel, sinais, veredito };
 }
 
 export const CHECKLIST_GUIA_OFICIAL = [
-  'Digite o endereço da prefeitura no navegador (domínio .gov.br do município) — nunca clique em link de WhatsApp, SMS, anúncio ou resultado patrocinado.',
+  'Digite o endereço da prefeitura no navegador (domínio .gov.br do município), nunca clique em link de WhatsApp, SMS, anúncio ou resultado patrocinado.',
   'Emita a guia dentro do site oficial, com a inscrição imobiliária do carnê; boleto que chega pronto por mensagem é sinal de golpe.',
   'Antes de confirmar, confira o RECEBEDOR no app do banco: tem que ser a prefeitura municipal / secretaria de finanças. Nome de pessoa física ou empresa = pare, não pague.',
   'Aparecer no DDA não prova nada: qualquer emissor pode registrar boleto. O que vale é o recebedor e a emissão no canal oficial.',
-  'Confira valor, exercício (2027), inscrição do imóvel, endereço e vencimento — divergência é sinal para parar e falar com a prefeitura.',
-  'Desconto acima de 20% não consta da base conferida em 12/12/2026 — promessa maior é golpe até prova em contrário no canal oficial.',
+  'Confira valor, exercício (2027), inscrição do imóvel, endereço e vencimento, divergência é sinal para parar e falar com a prefeitura.',
+  'Desconto acima de 20% não consta da base conferida em 12/12/2026, promessa maior é golpe até prova em contrário no canal oficial.',
   'Guarde o comprovante e confira a baixa no canal oficial dias depois.',
   'Se já pagou um boleto falso: avise o banco imediatamente, registre boletim de ocorrência e guarde a mensagem original.',
 ];

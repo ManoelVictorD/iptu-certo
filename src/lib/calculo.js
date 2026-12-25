@@ -12,7 +12,7 @@ export function paraCentavos(reais) {
 }
 
 export function formatarBRL(centavos) {
-  if (!Number.isFinite(centavos)) return '—';
+  if (!Number.isFinite(centavos)) return '-';
   const negativo = centavos < 0;
   const abs = Math.abs(Math.round(centavos));
   const reais = Math.floor(abs / 100);
@@ -22,14 +22,14 @@ export function formatarBRL(centavos) {
 }
 
 export function formatarData(iso) {
-  if (typeof iso !== 'string') return '—';
+  if (typeof iso !== 'string') return '-';
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (!m) return '—';
+  if (!m) return '-';
   return `${m[3]}/${m[2]}/${m[1]}`;
 }
 
 export function formatarPct(pct, casas = 2) {
-  if (!Number.isFinite(pct)) return '—';
+  if (!Number.isFinite(pct)) return '-';
   return `${pct.toFixed(casas).replace('.', ',')}%`;
 }
 
@@ -102,7 +102,7 @@ function veredito(descontoPct, efetivoPct, taxaPctMes, parcelas, taxasCentavos, 
     : '';
   if (parcelas < 2) return `Sem parcelamento neste cenário: o pagamento é em cota única.${diluicao}`;
   if (descontoPct <= 0) {
-    return `Sem desconto à vista, parcelar no carnê oficial não custa nada a mais — só não atrase, porque multa e juros de mora comem qualquer folga.${diluicao}`;
+    return `Sem desconto à vista, parcelar no carnê oficial não custa nada a mais, só não atrase, porque multa e juros de mora comem qualquer folga.${diluicao}`;
   }
   if (taxaPctMes === null) return `Compare o desconto efetivo com o rendimento do seu dinheiro antes de decidir.${diluicao}`;
   return `Abrir mão do desconto para parcelar equivale a pagar ${formatarPct(taxaPctMes)} ao mês. `
