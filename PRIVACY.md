@@ -13,3 +13,13 @@
   usuário configurar explicitamente.
 - **Direitos:** apagar os dados locais do navegador encerra o
   tratamento local; dúvidas pelo canal do SECURITY.md.
+
+## Encarregado pelo tratamento (artigo 41 da LGPD, A187 em 28/12/2026)
+
+Fluxo real deste projeto: valor venal, alíquota, taxas e simulações salvas no navegador de quem simula, sem conta e sem envio ao servidor. O papel de encarregado pelo
+tratamento, para comunicação com titulares e com a ANPD sobre este
+projeto, é exercido pelo mantenedor do repositório pelo canal já
+existente: o e-mail victorduarterabelo@gmail.com já divulgado no SECURITY.md, sem anexar boleto nem dado do imóvel. Nenhuma pessoa nova nem canal novo foi
+inventado para este registro. Pedido de titular deve trazer só o
+necessário para localizar o dado no aparelho ou no conjunto público,
+sem anexar documento nem dado de terceiro.
