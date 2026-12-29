@@ -122,3 +122,15 @@ destino externo (ESP-11 N/A). Entrou docs/BUILD-CONFIG.md conforme o CI
 real (ESP-12), encarregado no PRIVACY.md pelo canal já divulgado sem
 anexo de boleto (ESP-13) e teste de lista de verificação do desconto
 efetivo com taxas integrais (ESP-14).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+| Prática | Veredito | Registro |
+|---|---|---|
+| ESP-15 | N/A | Busca por img, picture e fundo raster na página não encontrou imagem de conteúdo; o carnê é desenhado em vetor e texto, e os selos do README ficam fora da página. Sem essa superfície, srcset e sizes não se aplicam. |
+| ESP-16 | PASSA | Página única com título descritivo que nomeia simulador, desconto efetivo e boleto falso; as âncoras internas são seções da mesma página, não vistas separadas. |
+| ESP-17 | PASSA | Nenhuma captura vazia restante na varredura; o arquivo ilegível do check-links passou a declarar no lugar por que é pulado. |
+| ESP-18 | PASSA | .env.example criado com CHROME_PATH, CHROMIUM_EXECUTABLE, ESP14_ROOT, QA_VIEWPORTS, CI e GITHUB_ACTIONS, sem valor real; a proteção de .env no .gitignore já existia com exceção para o exemplo e foi conferida. |
+| ESP-19 | PASSA | ci.yml conferido: dependency review só em pull_request, fail-on-severity high, action por SHA completo. |
+| ESP-20 | PASSA | Critério de chamado próprio no docs/SLO.md, ligado a boleto falso aprovado e desconto prometido sem base. |
+| ESP-21 | N/A | Sem treino e sem inferência: desconto, parcela e alerta de golpe saem de regra declarada sobre a base de cidades, nenhum modelo é servido nem treinado. |

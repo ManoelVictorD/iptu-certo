@@ -19,3 +19,16 @@ código morto. Gatilho de revisão: ao nascer servidor, daemon, worker ou
 transporte residente, o encerramento gracioso com parada de aceite,
 drenagem e prazo declarado entra no mesmo commit que cria o processo,
 com teste executável do sinal.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-29)
+
+Chamar uma pessoa pede três coisas juntas: urgência, uma ação que ela
+possa fazer agora e impacto que o contribuinte veja. Aqui, o trio se
+forma se o verificador aprovar um boleto falso como se fosse carnê
+oficial, porque o pagamento vai para o golpista; se o simulador
+prometer desconto ou prazo de uma cidade sem base conferida, levando
+alguém a pagar menos e cair em multa; ou se a data de vencimento
+exibida empurrar o pagamento para depois do prazo real. Oscilação de
+captura, fila de CI e aviso de dependência sem exploração conhecida
+não chamam ninguém: ficam em registro para a revisão seguinte, pois
+alarme sem decisão possível treina todo mundo a ignorar alarme.
